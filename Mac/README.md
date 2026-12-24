@@ -23,7 +23,7 @@ Run the following commands in Terminal from this Mac folder. Review the source f
 4. Unplug just the spare accessory. Choose **Learn USB device**, reconnect it within 20 seconds and confirm the intended device. Choose **Enable Follow**. Expect the next arrival to trigger a request.
 5. Switch away, play audio through the AirPods on the other computer and switch back. Wait up to ten seconds and confirm sound and microphone again. Repeat in both directions. Use **Retry** in Follow mode with the accessory present, or press Control + Option + Shift + F11. Depending on your keyboard, also hold Fn. Use the menu if another app owns the shortcut.
 
-After quitting Hammerspoon, restart with `./"Start Test.command"`. To change the selected pair, pause automation, quit the standalone instance, run `./Identify.command` and restart. Verify that only the new pair receives audio.
+After quitting Hammerspoon, restart with `./"Start Test.command"`. To change the selected pair, pause automation, quit the standalone instance, run `./Identify.command` and restart. Verify that only the new pair receives audio, then choose **Enable Follow** again.
 
 ## Optional startup and controls
 

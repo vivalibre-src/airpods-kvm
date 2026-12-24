@@ -6,6 +6,10 @@ foreach ($file in Get-ChildItem $dir -Filter '*.ps1') {
     [void][System.Management.Automation.Language.Parser]::ParseFile($file.FullName,[ref]$null,[ref]$err)
     if ($err.Count) {throw $err[0]}
 }
+if ($env:OS -eq 'Windows_NT' -and !('AirPodsKvm.Events' -as [type])) {
+    Add-Type -AssemblyName System.Windows.Forms
+    Add-Type -ReferencedAssemblies System.Windows.Forms -Path "$dir/Native.cs"
+}
 . "$dir/Common.ps1"
 function Check($condition,$message) { if (!$condition) {throw $message} }
 function Must-Fail([scriptblock]$body) {

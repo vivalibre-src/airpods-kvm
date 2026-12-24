@@ -55,14 +55,23 @@ end
 
 -- Never terminate the open process and assume its Bluetooth child stopped.
 -- Block overlap until open -W reports the application has exited.
+local pending = false
 local function cancel()
+    pending = false
     operation = nil
     clearTimer("route")
     clearTimer("arrival")
 end
 
 local function connect(manual)
-    if operation or launcher then status("Connection already in progress", true); return end
+    if operation then return end
+    if launcher then
+        -- An earlier USB removal invalidated the old request. Coalesce new
+        -- arrivals until the old launcher exits, then check the marker again.
+        if not manual then pending = true end
+        status("Waiting for previous request", manual)
+        return
+    end
     local token = {}
     operation = token
     local function valid()
@@ -75,20 +84,29 @@ local function connect(manual)
     local output, input = route.pair(audio, address)
     if not (output and input) then
         local job
+        local function release()
+            if launcher ~= job then return false end
+            launcher = nil
+            if pending then
+                pending = false
+                connect(false)
+                return false
+            end
+            return operation == token
+        end
         local function done(code)
-            if launcher == job then launcher = nil end
+            if not release() then return end
             if operation == token and code ~= 0 then
                 cancel()
                 status("Cannot launch Pods Connect. Check installation", true)
             end
         end
         -- Build.command verifies the installed bundle and blueutil before launch.
-        job = hs.task.new("/bin/zsh", done, {root .. "/Build.command", "verify"})
+        job = hs.task.new("/bin/zsh", done, {"-f", root .. "/Build.command", "verify"})
         if not job then cancel(); status("Cannot start verification", true); return end
         launcher = job
         job:setCallback(function(code)
-            if launcher ~= job then return end
-            launcher = nil
+            if not release() then return end
             if not valid() then cancel(); return end
             if code ~= 0 then cancel(); status("Run Install Tools.command again", true); return end
             job = hs.task.new("/usr/bin/open", done, {

@@ -93,3 +93,16 @@ arrive();tasks[4].done(0);tasks[5].done(0)
 outputs={speaker};timer[#timer].callback()
 assert(out==speaker and mic==input)
 print("PASS: Mac startup, USB, pause, wake, retry, cancellation and audio identity")
+
+-- Return while a previous verification or Bluetooth launch is outstanding.
+leave();outputs={};out=nil;mic=nil
+arrive();leave();arrive();tasks[6].done(0)
+assert(#tasks==7, "arrival lost while verifying previous request")
+tasks[7].done(0)
+leave();arrive();tasks[8].done(0)
+assert(#tasks==9, "arrival lost while waiting for open")
+leave();arrive();leave();tasks[9].done(0)
+assert(#tasks==9, "left again but queued request fired")
+arrive();leave();arrive();app.state:suspend();tasks[10].done(0)
+assert(#tasks==10,"queued request fired during sleep")
+print("PASS: rapid return and cancellation while busy")
