@@ -1,8 +1,14 @@
 # AirPods KVM
 
+**v0.1.0 · Alpha — testers wanted**
+
 Switch your monitor to another computer and bring your AirPods Pro 3 with you. A local helper on each computer watches for a USB accessory that moves with the KVM. Audio travels directly over Bluetooth. No network connection between computers is needed.
 
-**Status: preview.** Earlier builds worked on a desk with a TESmart PKS0401A10, two Macs and a Windows 10 PC. The release copy changes device matching, installation and failure handling. Repeat the hardware checks below before relying on it for meetings.
+## Help test the alpha
+
+Have a Mac or Windows PC sharing a monitor through a KVM? Try switching in both directions and open a GitHub issue using the [alpha test template](.github/ISSUE_TEMPLATE/alpha-test.md). A successful switch is useful feedback too. Please include your KVM model, OS versions, switch direction, time to hear audio and whether you needed Retry. Omit addresses, serial numbers, device names and raw logs.
+
+Earlier builds worked with a TESmart PKS0401A10, two Macs and a Windows 10 PC. This alpha changes setup, device matching and failure handling. **Test with non-sensitive audio first.** A switch can send a call to speakers. See the [v0.1.0 release notes](releases/v0.1.0.md) for known limits.
 
 ## Try it with equipment you already have
 
@@ -37,6 +43,10 @@ An optional hub with individually switched ports can disconnect the accessory at
 For every pair of computers, switch both ways three times. With three computers that means 18 handoffs. Start with sound on the source. Verify sound in the earbuds at the destination within ten seconds, both Mac microphones in a test call, and unchanged Windows input settings. Test Hold during a non-sensitive call, resume, quick switches, sleep and wake, VPN use and Retry after taking the earbuds out of their case. Record any manual interventions.
 
 See [contributing and tests](CONTRIBUTING.md) and [security](SECURITY.md). This project is independent of Apple and the KVM vendors.
+
+## Versioning
+
+The [VERSION](VERSION) file holds the [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) number. Git tags add a leading `v`. The public interface covers documented commands, modes, controls and saved settings. During 0.x, changes can break compatibility. We use minor releases for features or breaking changes and patch releases for compatible fixes. The alpha label describes testing status. GitHub marks v0.1.0 as a pre-release.
 
 ## License
 
