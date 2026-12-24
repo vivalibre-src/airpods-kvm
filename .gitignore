@@ -1,0 +1,15 @@
+.DS_Store
+*.app/
+*.zip
+*.log
+*.exe
+*.dylib
+*.pdb
+.airpods-address
+local.json
+tools/
+Spoons/
+__pycache__/
+.env*
+*.key
+*.pem
