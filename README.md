@@ -6,7 +6,7 @@ Switch your monitor to another computer and bring your AirPods Pro 3 with you. A
 
 ## Help test the alpha
 
-Have a Mac or Windows PC sharing a monitor through a KVM? Try switching in both directions and open a GitHub issue using the [alpha test template](.github/ISSUE_TEMPLATE/alpha-test.md). A successful switch is useful feedback too. Please include your KVM model, OS versions, switch direction, time to hear audio and whether you needed Retry. Omit addresses, serial numbers, device names and raw logs.
+Have a Mac or Windows PC sharing a monitor through a KVM? Try switching in both directions and [open a prefilled alpha test report](https://github.com/vivalibre-src/airpods-kvm/issues/new?template=alpha-test.md). A successful switch is useful feedback too. Please include your KVM model, OS versions, switch direction, time to hear audio and whether you needed Retry. Omit addresses, serial numbers, device names and raw logs.
 
 Earlier builds worked with a TESmart PKS0401A10, two Macs and a Windows 10 PC. This alpha changes setup, device matching and failure handling. **Test with non-sensitive audio first.** A switch can send a call to speakers. See the [v0.1.0 release notes](releases/v0.1.0.md) for known limits.
 
